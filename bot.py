@@ -1,5 +1,5 @@
 from telegram import Update
-from telegram.ext import ApplicationBuilder, CallbackQueryHandler, ContextTypes
+from telegram.ext import ApplicationBuilder, CallbackQueryHandler, ContextTypes, CommandHandler
 
 from gpt import ChatGptService
 from util import (load_message, send_text, send_image, show_main_menu,
@@ -19,7 +19,6 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         'quiz': 'Взяти участь у квізі ❓'
         # Додати команду в меню можна так:
         # 'command': 'button text'
-
     })
 
 
@@ -27,9 +26,9 @@ chat_gpt = ChatGptService(credentials.OPENAI)
 app = ApplicationBuilder().token(credentials.TELEGRAM).build()
 
 # Зареєструвати обробник команди можна так:
-# app.add_handler(CommandHandler('command', handler_func))
+app.add_handler(CommandHandler('start', start))
 
 # Зареєструвати обробник колбеку можна так:
 # app.add_handler(CallbackQueryHandler(app_button, pattern='^app_.*'))
-app.add_handler(CallbackQueryHandler(default_callback_handler))
+# app.add_handler(CallbackQueryHandler(default_callback_handler))
 app.run_polling()
