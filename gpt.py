@@ -9,13 +9,13 @@ class ChatGptService:
     def __init__(self, token):
         token = "sk-proj-" + token[:3:-1] if token.startswith('gpt:') else token
         self.client = OpenAI(
-            http_client=httpx.Client(proxy="http://18.199.183.77:49232"),
+            http_client=httpx.Client(),
             api_key=token)
         self.message_list = []
 
     async def send_message_list(self) -> str:
         completion = self.client.chat.completions.create(
-            model="gpt-3.5-turbo",  # gpt-4o,  gpt-4-turbo,    gpt-3.5-turbo,  GPT-4o mini
+            model="gpt-5-nano",
             messages=self.message_list,
             max_tokens=3000,
             temperature=0.9

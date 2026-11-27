@@ -4,6 +4,7 @@ from telegram.ext import ApplicationBuilder, CallbackQueryHandler, ContextTypes
 from gpt import ChatGptService
 from util import (load_message, send_text, send_image, show_main_menu,
                   default_callback_handler)
+import credentials
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -22,8 +23,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     })
 
 
-chat_gpt = ChatGptService('ChatGPT TOKEN')
-app = ApplicationBuilder().token('Telegram TOKEN').build()
+chat_gpt = ChatGptService(credentials.OPENAI)
+app = ApplicationBuilder().token(credentials.TELEGRAM).build()
 
 # Зареєструвати обробник команди можна так:
 # app.add_handler(CommandHandler('command', handler_func))
